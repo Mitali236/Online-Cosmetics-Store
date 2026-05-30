@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart - Cosmetics Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <h2 class="logo">COSMETICS<span>STORE</span></h2>
+            </a>
+        </div>
+    </nav>
+
+    <section class="container cart-page">
+        <h1>Shopping Cart</h1>
+        <div id="cart-items-display" class="cart-container">
+            </div>
+        <div class="cart-summary">
+            <h3>Total Amount: ₹<span id="final-total">0</span></h3>
+            <div class="cart-btns">
+                <button class="btn primary">Proceed to Checkout</button>
+                <a href="index.html" class="btn secondary">Back to Shop</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    // 1. Core Render Function
+    function renderCart() {
+        const display = document.getElementById("cart-items-display");
+        const totalText = document.getElementById("final-total");
+        
+        if (!display || !totalText) return;
+
+        // Get the most recent data from localStorage
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        
+        if (cart.length === 0) {
+            display.innerHTML = "<h3 style='text-align:center; padding: 20px;'>Your cart is empty!</h3>";
+            totalText.innerText = "0";
+            return;
+        }
+
+        let total = 0;
+        display.innerHTML = cart.map((item, index) => {
+    total += item.price * item.quantity;
+    return `
+        <div class="cart-page-item">
+            <img src="${item.img}" alt="${item.name}" onerror="this.src='images/placeholder.jpg'">
+            <div class="cart-details">
+                <h4>${item.name}</h4>
+                <p>₹${item.price} x ${item.quantity}</p>
+            </div>
+            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        </div>
+    `;
+}).join("");
+        
+        totalText.innerText = total;
+    }
+
+    // 2. Global Remove Function
+    window.removeItem = function(index) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.splice(index, 1); // Remove the item at the specific index
+        localStorage.setItem("cart", JSON.stringify(cart)); // Save updated list
+        renderCart(); // Re-show the updated cart
+    }
+
+    // 3. Trigger the function when the page loads
+    window.onload = renderCart;
+    </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetics Store</title>
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <div>Cosmetics<span>Store</span></div>
+                <div>Fashion Steps</div>
+            </a>
+            <ul class="navlist">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="menu-btn">
+                    <span class="lnr lnr-menu"></span>
+                </div>
+                <a href="wishlist.html" id="wishlistBtn">
+                    <span class="lnr lnr-heart"></span>
+                </a>
+                <a href="cart.html" id="cartBtn">
+                    <span class="lnr lnr-cart"></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <section class="home" id="home">
+        <div class="home-container">
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide slide1">
+                        <div class="content">
+                            <h1>World's Best Cosmetics</h1>
+                            <p></p>
+                            <form action="" class="home-search">
+                                <input type="text" name="search" placeholder="Search here">
+                                <button type="submit" class="btn"><span class="lnr lnr-magnifier"></span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="swiper-slide slide2">
+                        <div class="content">
+                            <h1>World's Best Cosmetics</h1>
+                            <p></p>
+                            <form action="" class="home-search">
+                                <input type="text" name="search" placeholder="Search here">
+                                <button type="submit" class="btn"><span class="lnr lnr-magnifier"></span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+    <section class="hero" id="about">
+    <div class="hero-text">
+        <h1>Home of Professionals</h1>
+        <p>Explore top-quality beauty products at affordable prices.
+            Elevate your daily routine with premium beauty essentials. 
+            We source only the finest formulas to ensure your skin looks as good as it feels. 
+            Explore our latest arrivals and find your new signature look today.
+        </p>
+
+        <a href="#blog" class="btn primary ripple">Learn More</a>
+    </div>
+
+    <div class="hero-img">
+        <img src="images/about.jpg" id="tiltImg">
+    </div>
+</section>
+    <section class="services" id="services">
+        <div class="title">
+            <h2>Our Services</h2>
+        </div>
+        <div class="container services-container">
+            <div class="service-box" onclick="goToPage('makeup.html')">
+                <span class="lnr lnr-magic-wand"></span>
+                <h3>Makeup</h3>
+                <p>Professional beauty products for all skin types.</p>
+            </div>
+
+            <div class="service-box" onclick="goToPage('organic.html')">
+                <span class="lnr lnr-leaf"></span>
+                <h3>Organic Products</h3>
+                <p>Natural and eco-friendly cosmetics.</p>
+            </div>
+
+            <div class="service-box" onclick="goToPage('skincare.html')">
+                <span class="lnr lnr-smile"></span>
+                <h3>Skin Care</h3>
+                <p>Keep your skin healthy and glowing.</p>
+            </div>
+        </div>
+    </section>
+    <section class="shop" id="shop">
+        <div class="title">
+            <h2>Our Products</h2>
+        </div>
+
+        <div class="filter-container">
+
+            <!-- Category Filter -->
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="makeup">Makeup</option>
+                <option value="skincare">Skincare</option>
+                <option value="fragrance">Fragrance</option>
+            </select>
+
+            <!-- Price Filter -->
+            <select id="priceFilter">
+                <option value="all">All Prices</option>
+                <option value="low">Below ₹500</option>
+                <option value="mid">₹500 - ₹1000</option>
+                <option value="high">Above ₹1000</option>
+            </select>
+
+        </div>
+
+        <div class="container shop-container">
+
+            <!-- Product 1 -->
+            <div class="product-card" data-category="makeup" data-price="499">
+                <div class="product-img">
+                    <img src="images/product1.webp" alt="Lipstick">
+                    <span class="wishlist lnr lnr-heart"></span>
+                </div>
+                <div class="product-info">
+                    <h3>Matte Lipstick</h3>
+                    <p>₹499</p>
+                    <button class="btn add-cart" onclick="addToCart('Matte Lipstick', 499, 'images/product1.webp')">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card" data-category="makeup" data-price="899">
+                <div class="product-img">
+                    <img src="images/product2.avif" alt="Foundation">
+                    <span class="wishlist lnr lnr-heart"></span>
+                </div>
+                <div class="product-info">
+                    <h3>Liquid Foundation</h3>
+                    <p>₹899</p>
+                    <button class="btn add-cart" onclick="addToCart('Liquid Foundation', 899, 'images/product2.avif')">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card" data-category="skincare" data-price="699">
+                <div class="product-img">
+                    <img src="images/product3.webp" alt="Face Cream">
+                    <span class="wishlist lnr lnr-heart"></span>
+                </div>
+                <div class="product-info">
+                    <h3>Glow Face Cream</h3>
+                    <p>₹699</p>
+                    <button class="btn add-cart" onclick="addToCart('Glow Face Cream', 699, 'images/product3.webp')">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card" data-category="fragrance" data-price="1299">
+                <div class="product-img">
+                    <img src="images/product4.jpg" alt="Perfume">
+                    <span class="wishlist lnr lnr-heart"></span>
+                </div>
+                <div class="product-info">
+                    <h3>Luxury Perfume</h3>
+                    <p>₹1299</p>
+                    <button class="btn add-cart" onclick="addToCart('Luxury Perfume', 1299, 'images/product4.jpg')">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </section>
+    <section class="blog" id="blog">
+        <h2 class="blog-title">Beauty Blog</h2>
+
+        <div class="blog-container">
+
+            <div class="blog-card">
+                <div class="blog-img">
+                    <img src="images/blog1.webp">
+                </div>
+                <div class="blog-content">
+                    <h3>Top 10 Makeup Tips</h3>
+                    <p>Learn how to glow naturally with these simple tips.</p>
+                    <a href="makeup.html" class="read-btn">Read More →</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-img">
+                    <img src="images/blog2.webp">
+                </div>
+                <div class="blog-content">
+                    <h3>Skincare Routine</h3>
+                    <p>Daily skincare routine for healthy skin.</p>
+                    <a href="skincare.html" class="read-btn">Read More →</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section class="contact" id="contact">
+    <div class="title">
+        <h2>Contact Us</h2>
+    </div>
+    <div class="container contact-container">
+        <form id="contactForm">
+            <div class="input-group">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+            </div>
+            <textarea placeholder="Your Message" rows="5"></textarea>
+            <button type="submit" class="btn primary ripple">Send Message</button>
+        </form>
+    </div>
+</section>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="https://cdn.linearicons.com/free/1.0.0/svgembedder.min.js"></script>
+    <script src="script.js">
+
+    </script>
+</body>
+
+</html>

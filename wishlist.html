@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Wishlist - Cosmetics Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav> </nav>
+
+    <section class="container wishlist-page">
+        <h1>My Wishlist</h1>
+        <div id="wishlist-display" class="product-grid">
+            </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+            const display = document.getElementById("wishlist-display");
+
+            function render() {
+                if (wishlist.length === 0) {
+                    display.innerHTML = "<h3>Your wishlist is empty.</h3>";
+                    return;
+                }
+
+                display.innerHTML = wishlist.map((item, index) => `
+                    <div class="product-card">
+                        <img src="${item.img}">
+                        <h3>${item.name}</h3>
+                        <p>${item.price}</p>
+                        <button onclick="moveToCart(${index})" class="btn primary">Move to Cart</button>
+                        <button onclick="removeWish(${index})" class="btn">Remove</button>
+                    </div>
+                `).join("");
+            }
+
+            window.removeWish = (index) => {
+                wishlist.splice(index, 1);
+                localStorage.setItem("wishlist", JSON.stringify(wishlist));
+                render();
+            };
+
+            window.moveToCart = (index) => {
+                let cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const item = wishlist[index];
+                const numericPrice = parseInt(item.price.replace(/[^0-9]/g, ""));
+                const existing = cart.find(c => c.name === item.name);
+                if (existing) {
+                    existing.quantity++;
+                } else {
+                    cart.push({ name: item.name, price: numericPrice, img: item.img, quantity: 1 });
+                }
+                localStorage.setItem("cart", JSON.stringify(cart));
+                removeWish(index);
+                alert(item.name + " moved to cart!");
+            };
+
+            render();
+        });
+    </script>
+</body>
+</html>
